@@ -9,3 +9,69 @@ html[data-md-color-scheme="slate"] {
 .md-tabs__link {
   font-weight: 700;
 }
+
+/* "Get the Lab" button, between search and the repository link */
+.cka-lab-get {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  flex: none;
+  padding: .35rem .6rem;
+  border: 1px solid currentColor;
+  border-radius: .2rem;
+  font-size: .65rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color .2s;
+}
+.cka-lab-get:hover,
+.cka-lab-get:focus-visible { background-color: rgba(255, 255, 255, .15); }
+.cka-lab-get svg { width: .9rem; height: .9rem; fill: currentColor; }
+
+@media screen and (min-width: 60em) {
+  .md-header__source:has(.cka-lab-get) {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    width: auto;
+    max-width: none;
+  }
+  .md-header__source .md-source { width: 11.7rem; }
+}
+
+.md-nav__source .cka-lab-get {
+  margin: .4rem .8rem;
+  justify-content: center;
+  color: #fff;
+}
+
+.cka-lab-help {
+  position: fixed;
+  z-index: 10;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: min(20rem, calc(100vw - 2rem));
+  padding: .8rem 1rem;
+  border: 1px solid var(--md-primary-fg-color);
+  border-radius: .3rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  box-shadow: var(--md-shadow-z2);
+  font-size: .7rem;
+}
+.cka-lab-help p { margin: .5rem 0 .3rem; }
+.cka-lab-help code {
+  display: block;
+  padding: .4rem .5rem;
+  border-radius: .2rem;
+  background: var(--md-code-bg-color);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.cka-lab-help button {
+  float: right;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
