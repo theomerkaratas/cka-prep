@@ -1,0 +1,35 @@
+<a class="cka-lab-get" href="{{ 'install-kubedrill.sh' | url }}" download="install-kubedrill.sh" title="Download the installer for KubeDrill, the hands-on lab">
+  {% include ".icons/material/download.svg" %}
+  <span>kubedrill</span>
+</a>
+<a href="{{ config.repo_url }}" title="{{ lang.t('source') }}" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    {% set icon = config.theme.icon.repo or "fontawesome/brands/git-alt" %}
+    {% include ".icons/" ~ icon ~ ".svg" %}
+  </div>
+  <div class="md-source__repository">
+    {{ config.repo_name }}
+  </div>
+</a>
+<script>
+  // The partial is rendered twice (header and mobile drawer): register once.
+  if (!window.ckaLabGet) {
+    window.ckaLabGet = true;
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".cka-lab-get")) return;
+      var old = document.querySelector(".cka-lab-help");
+      if (old) old.remove();
+      var box = document.createElement("div");
+      box.className = "cka-lab-help";
+      box.setAttribute("role", "status");
+      box.innerHTML =
+        '<button type="button" aria-label="Close">&times;</button>' +
+        "<strong>Installer downloaded</strong>" +
+        "<p>Make sure Docker is running, then run this in a terminal (macOS or Linux):</p>" +
+        "<code>bash ~/Downloads/install-kubedrill.sh</code>" +
+        "<p>When it finishes, open <code>http://localhost:8080</code></p>";
+      box.querySelector("button").onclick = function () { box.remove(); };
+      document.body.appendChild(box);
+    });
+  }
+</script>
