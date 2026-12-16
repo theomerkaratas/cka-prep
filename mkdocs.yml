@@ -125,7 +125,9 @@ nav:
         - Autoscaling:
               - AutoScaling: "alm/autoscaling/autoscaling.md"
               - HPA: "alm/autoscaling/hpa.md"
+              - HPA Scale-Down Stabilization CKA Scenario: "alm/autoscaling/hpa-scale-down-stabilization-cka-scenario.md"
               - VPA: "alm/autoscaling/vpa.md"
+              - VPA Recreate Mode CKA Scenario: "alm/autoscaling/vpa-recreate-mode-cka-scenario.md"
   - Maintenance:
         - OS Upgrade: "maintenance/os-upgrade.md"
         - Cluster Upgrade with kubeadm: "maintenance/cluster-upgrade-with-kubeadm.md"
@@ -157,6 +159,7 @@ nav:
               - Security Contexts: "security/workload-and-platform-security/security-contexts.md"
               - Network Policies: "security/workload-and-platform-security/network-policies.md"
               - Custom Resource Definition (CRD): "security/workload-and-platform-security/custom-resource-definition-crd.md"
+              - CRD CKA Scenario: "security/workload-and-platform-security/custom-resource-definition-crd-cka-scenario.md"
               - Custom Controllers & ESO: "security/workload-and-platform-security/custom-controllers-operation-framework-and-eso.md"
               - CKA Security Tips: "security/workload-and-platform-security/tips.md"
   - Storage:
@@ -185,6 +188,7 @@ nav:
               - Cluster Networking: "networking/cluster-and-pod-networking/cluster-networking-between-master-and-worker-nodes.md"
               - Kubernetes Network Addons: "networking/cluster-and-pod-networking/kubernetes-network-addons.md"
               - Interface Discovery: "networking/cluster-and-pod-networking/node-cluster-communication-interface-discovery.md"
+              - Primary Interface CKA Scenario: "networking/cluster-and-pod-networking/find-node-primary-interface-cka-scenario.md"
               - "Linux ip a Breakdown": "networking/cluster-and-pod-networking/linux-ip-a-output-breakdown.md"
               - Interface States: "networking/cluster-and-pod-networking/interface-categories-and-operational-states.md"
               - Gateway & Routing Discovery: "networking/cluster-and-pod-networking/default-gateway-and-routing-table-discovery.md"
@@ -197,7 +201,13 @@ nav:
               - IPAM CKA Scenarios: "networking/cluster-and-pod-networking/ipam-cka-scenarios.md"
         - Service Networking:
               - Service Networking: "networking/service-networking/service-networking.md"
-              - Service Networking CKA Scenarios: "networking/service-networking/service-networking-cka-scenarios.md"
+              - Service and Pod CIDRs: "networking/service-networking/identify-service-and-pod-cidr-ranges.md"
+              - kube-proxy Mode: "networking/service-networking/find-kube-proxy-mode.md"
+              - Service with No Endpoints: "networking/service-networking/troubleshoot-service-with-no-endpoints.md"
+              - targetPort Mismatch: "networking/service-networking/troubleshoot-service-targetport-mismatch.md"
+              - Test Service Connectivity: "networking/service-networking/test-service-connectivity.md"
+              - Expose Pod with ClusterIP: "networking/service-networking/expose-pod-with-clusterip-service.md"
+              - Expose Deployment with NodePort: "networking/service-networking/expose-deployment-with-nodeport.md"
         - DNS and CoreDNS:
               - CoreDNS Prerequisite: "networking/dns-and-coredns/coredns.md"
               - DNS in K8s: "networking/dns-and-coredns/dns-in-k8s.md"
@@ -210,6 +220,7 @@ nav:
               - Ingress curl Verification: "networking/ingress-and-gateway-api/ingress-curl-verification.md"
               - Gateway API: "networking/ingress-and-gateway-api/gateway-api.md"
               - Gateway API CKA Scenarios: "networking/ingress-and-gateway-api/gateway-api-cka-scenarios.md"
+              - Create NGINX Gateway CKA Scenario: "networking/ingress-and-gateway-api/create-nginx-gateway-cka-scenario.md"
               - Ingress vs Gateway API: "networking/ingress-and-gateway-api/ingress-vs-gateway-api.md"
   - Design:
         - Installation:
@@ -239,6 +250,7 @@ nav:
         - Helm CLI and Commands: "helm/helm-cli-and-commands.md"
         - Customizing Parameters: "helm/customizing-chart-parameters.md"
         - Lifecycle Management: "helm/lifecycle-management-with-helm.md"
+        - Update Repository and Upgrade Chart CKA Scenario: "helm/update-repository-and-upgrade-chart-cka-scenario.md"
   - Kustomize:
         - Introduction:
               - Intro: "kustomize/introduction/intro.md"
