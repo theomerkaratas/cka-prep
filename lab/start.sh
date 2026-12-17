@@ -12,6 +12,9 @@ set -euo pipefail
 
 # Works from any directory: everything is relative to this script.
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ -z "${LAB_PORT:-}" ] && [ -f "$DIR/.env" ]; then
+  LAB_PORT="$(sed -n 's/^LAB_PORT=//p' "$DIR/.env" | tail -n 1)"
+fi
 export LAB_PORT="${LAB_PORT:-8080}"
 WAIT_SECONDS=900
 
@@ -40,10 +43,10 @@ check_docker() {
 
 # The database password is generated once and kept next to the compose file.
 ensure_env() {
-  [ -f "$DIR/.env" ] && return 0
+  grep -q '^POSTGRES_PASSWORD=' "$DIR/.env" 2>/dev/null && return 0
   local password
   password="$(od -An -N24 -tx1 /dev/urandom | tr -d ' \n')"
-  (umask 077; printf 'POSTGRES_PASSWORD=%s\n' "$password" > "$DIR/.env")
+  (umask 077; printf '\nPOSTGRES_PASSWORD=%s\n' "$password" >> "$DIR/.env")
 }
 
 env_status() {
