@@ -4,7 +4,7 @@ name: kubedrill
 
 services:
   frontend:
-    image: ghcr.io/theomerkaratas/kubedrill-frontend:${LAB_VERSION:-0.3.0}
+    image: ghcr.io/theomerkaratas/kubedrill-frontend:${LAB_VERSION:-0.4.0}
     ports:
       - "127.0.0.1:${LAB_PORT:-8080}:80"
     depends_on:
@@ -15,7 +15,7 @@ services:
 
   # Owns the Kubernetes cluster (kind inside Docker-in-Docker) and serves the web terminal.
   env:
-    image: ghcr.io/theomerkaratas/kubedrill-env:${LAB_VERSION:-0.3.0}
+    image: ghcr.io/theomerkaratas/kubedrill-env:${LAB_VERSION:-0.4.0}
     privileged: true
     volumes:
       - dind-socket:/run/dind
@@ -24,7 +24,7 @@ services:
 
   # Checks your answers against the cluster.
   checker:
-    image: ghcr.io/theomerkaratas/kubedrill-checker:${LAB_VERSION:-0.3.0}
+    image: ghcr.io/theomerkaratas/kubedrill-checker:${LAB_VERSION:-0.4.0}
     volumes:
       - dind-socket:/run/dind
     depends_on:
@@ -33,7 +33,7 @@ services:
 
   # Sign up, sign in and sessions.
   auth:
-    image: ghcr.io/theomerkaratas/kubedrill-auth:${LAB_VERSION:-0.3.0}
+    image: ghcr.io/theomerkaratas/kubedrill-auth:${LAB_VERSION:-0.4.0}
     environment:
       DATABASE_URL: postgresql://kubedrill:${POSTGRES_PASSWORD:?start the lab with ./start.sh}@db:5432/kubedrill
     networks: [default, db]
