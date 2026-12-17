@@ -69,7 +69,8 @@ up() {
   while :; do
     status="$(env_status)"
     case "$status" in
-      ready*) break ;;
+      # "stopped" is fine too: the cluster turns itself off when idle and starts with the next scenario.
+      ready*|stopped*) break ;;
       error*) die "the cluster failed to start: ${status#error }
        See the logs with:  $0 logs" ;;
     esac
