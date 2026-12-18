@@ -2,7 +2,7 @@
 
 Welcome to the comprehensive study and preparation guide for the **Certified Kubernetes Administrator (CKA)** examination by the Cloud Native Computing Foundation (CNCF) and Linux Foundation.
 
-> **Practice what you read.** This guide comes with **[KubeDrill](lab/intro.md)**, a hands-on lab that runs on your own machine: a real Kubernetes cluster with a web terminal, automatic checks of your answers, CKA scenarios and exam simulators. Use the **kubedrill** button in the top bar to get it.
+> **Practice what you read.** This guide comes with **[KubeDrill](https://github.com/theomerkaratas/kubedrill)**, a hands-on lab that runs on your own machine: a real Kubernetes cluster with a web terminal, automatic checks of your answers, CKA scenarios and exam simulators.
 
 ---
 
@@ -36,7 +36,6 @@ This knowledge base is organized sequentially into structured, modular topics:
 10. **[Helm](helm/intro.md):** Package management, chart customization, and lifecycle releases.
 11. **[Kustomize](kustomize/introduction/intro.md):** Declarative template-free configuration management, overlays, and transformers.
 12. **[Troubleshooting](troubleshooting/application/intro.md):** Diagnostic methodology for control plane, workers, applications, and networks.
-13. **[Lab](lab/intro.md):** KubeDrill, the hands-on lab with scenarios and exam simulators: what it is, how to install and update it.
 ---
 
 ## Key Exam Tips & Reflexes
