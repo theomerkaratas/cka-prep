@@ -10,24 +10,28 @@ html[data-md-color-scheme="slate"] {
   font-weight: 700;
 }
 
-/* "Get the Lab" button, between search and the repository link */
+/* "Get the Lab" button, between search and the repository link.
+   Always black, whatever the theme, with the wordmark colours and font of KubeDrill itself. */
 .cka-lab-get {
   display: flex;
   align-items: center;
-  gap: .3rem;
+  gap: .45rem;
   flex: none;
-  padding: .35rem .6rem;
-  border: 1px solid currentColor;
-  border-radius: .2rem;
-  font-size: .65rem;
-  font-weight: 700;
-  line-height: 1;
+  padding: .4rem .75rem;
+  border: 1px solid #454545;
+  border-radius: .4rem;
+  background-color: #000;
+  color: #ededed;
+  font: 600 .75rem/1 "Atkinson Hyperlegible Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0;
   white-space: nowrap;
-  transition: background-color .2s;
+  transition: border-color .2s, background-color .2s;
 }
 .cka-lab-get:hover,
-.cka-lab-get:focus-visible { background-color: rgba(255, 255, 255, .15); }
-.cka-lab-get img { width: 1.1rem; height: 1.1rem; margin-block: -.1rem; }
+.cka-lab-get:focus-visible { border-color: #8a8a8a; background-color: #141414; color: #ededed; }
+.cka-lab-get img { width: 1.15rem; height: 1.15rem; }
+.cka-lab-get span { color: #1864aa; }
+.cka-lab-get b { font-weight: inherit; color: #f97015; }
 
 @media screen and (min-width: 60em) {
   .md-header__source:has(.cka-lab-get) {
@@ -43,7 +47,6 @@ html[data-md-color-scheme="slate"] {
 .md-nav__source .cka-lab-get {
   margin: .4rem .8rem;
   justify-content: center;
-  color: #fff;
 }
 
 .cka-lab-help {
