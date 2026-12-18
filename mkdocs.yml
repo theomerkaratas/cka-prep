@@ -310,3 +310,5 @@ nav:
               - CNI Plugin: "troubleshooting/network/cni.md"
               - kube-proxy: "troubleshooting/network/kube-proxy.md"
               - Exam Workflow: "troubleshooting/network/exam-workflow.md"
+  - Lab:
+        - KubeDrill Lab: "lab/intro.md"
