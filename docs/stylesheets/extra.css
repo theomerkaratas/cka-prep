@@ -27,7 +27,7 @@ html[data-md-color-scheme="slate"] {
 }
 .cka-lab-get:hover,
 .cka-lab-get:focus-visible { background-color: rgba(255, 255, 255, .15); }
-.cka-lab-get svg { width: 1.1rem; height: 1.1rem; margin-block: -.1rem; }
+.cka-lab-get img { width: 1.1rem; height: 1.1rem; margin-block: -.1rem; }
 
 @media screen and (min-width: 60em) {
   .md-header__source:has(.cka-lab-get) {
