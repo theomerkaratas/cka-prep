@@ -4,7 +4,7 @@ name: kubedrill
 
 services:
   frontend:
-    image: ghcr.io/theomerkaratas/kubedrill-frontend:${LAB_VERSION:-0.7.1}
+    image: ghcr.io/theomerkaratas/kubedrill-frontend:${LAB_VERSION:-0.8.0}
     ports:
       - "127.0.0.1:${LAB_PORT:-8080}:80"
     networks: [default, clusters]
@@ -16,7 +16,7 @@ services:
 
   # Owns the Kubernetes cluster (kind inside Docker-in-Docker) and serves the web terminal.
   env:
-    image: ghcr.io/theomerkaratas/kubedrill-env:${LAB_VERSION:-0.7.1}
+    image: ghcr.io/theomerkaratas/kubedrill-env:${LAB_VERSION:-0.8.0}
     privileged: true
     volumes:
       - dind-socket:/run/dind
@@ -25,7 +25,7 @@ services:
 
   # Checks your answers against the cluster.
   checker:
-    image: ghcr.io/theomerkaratas/kubedrill-checker:${LAB_VERSION:-0.7.1}
+    image: ghcr.io/theomerkaratas/kubedrill-checker:${LAB_VERSION:-0.8.0}
     volumes:
       - dind-socket:/run/dind
     depends_on:
@@ -36,7 +36,7 @@ services:
   # It has the host's Docker socket, so it is on a network only the frontend shares.
   # Delete this service if you don't want that; the button then disappears.
   clusters:
-    image: ghcr.io/theomerkaratas/kubedrill-checker:${LAB_VERSION:-0.7.1}
+    image: ghcr.io/theomerkaratas/kubedrill-checker:${LAB_VERSION:-0.8.0}
     command: ["python3", "/lab/clusters.py"]
     environment:
       DOCKER_HOST: unix:///var/run/docker.sock
@@ -47,7 +47,7 @@ services:
 
   # Sign up, sign in and sessions.
   auth:
-    image: ghcr.io/theomerkaratas/kubedrill-auth:${LAB_VERSION:-0.7.1}
+    image: ghcr.io/theomerkaratas/kubedrill-auth:${LAB_VERSION:-0.8.0}
     environment:
       DATABASE_URL: postgresql://kubedrill:${POSTGRES_PASSWORD:?start the lab with ./start.sh}@db:5432/kubedrill
     networks: [default, db]
